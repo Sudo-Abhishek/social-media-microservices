@@ -15,7 +15,7 @@ services:
 
   identity-service:
     build: ./identity-service
-    env_file: ./identity-service.env
+    env_file: ./identity-service/.env
     depends_on:
       - redis
       - rabbitmq
@@ -53,23 +53,18 @@ services:
       - REDIS_URL=redis://redis:6379
       - RABBITMQ_URL=amqp://rabbitmq:5672
 
-redis:
-  image: redis:alpine
-  ports:
-    - "6397:6397"
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
 
-rabbitmq:
-  image: rabbitmq:3-management
-  ports:
-    -"5672:5672"
-    -"15672:15672"
-  healthcheck:
-    test: ["CMD","rabbitmq-diagnostics","-q","ping"]
-    interval: 30s
-    timeout: 10s
-    retries: 5
-
-
-
-
-
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
